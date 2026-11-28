@@ -3,53 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ActionGate v2 — Enterprise Action Firewall for AI Agents</title>
+  <title>ActionGate v3 — Runtime Action Firewall for AI Agents &amp; MCP</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="brand">
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="#" class="brand">
         <div class="dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></div>
-        <span>ActionGate</span>
+        <span>ActionGate</span><span class="ver-badge">v3.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#workspace" data-jump="sim">Live Simulator</a>
+        <a href="#workspace" data-jump="mcp">MCP Auditor</a>
+        <a href="#workspace" data-jump="policy">Policy Studio</a>
+        <a href="#workspace" data-jump="sdk">CLI Proxy &amp; Docs</a>
+        <a href="#architecture">Why ActionGate</a>
       </div>
-      <div class="pill">v2.0 • Zero-LLM Edge</div>
+      <div class="nav-cta">
+        <a class="btn-nav" href="#workspace" data-jump="sdk">CLI Proxy</a>
+        <a class="btn-nav primary" href="#workspace" data-jump="sim">Test Live</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    </nav>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#workspace" data-jump="sim">Live Attack Simulator</a>
+      <a href="#workspace" data-jump="mcp">MCP Config Auditor</a>
+      <a href="#workspace" data-jump="policy">Policy Studio</a>
+      <a href="#workspace" data-jump="logs">Compliance Audit Trail</a>
+      <a href="#workspace" data-jump="sdk">CLI Proxy &amp; Benchmark</a>
+      <a href="#architecture">Why ActionGate</a>
     </div>
     <div class="tabs-bar"><div class="tabs">
       <button class="tab-btn active" data-tab="sim">Attack Simulator</button>
       <button class="tab-btn" data-tab="mcp">MCP Config Auditor</button>
       <button class="tab-btn" data-tab="policy">Policy Studio</button>
       <button class="tab-btn" data-tab="logs">Audit Trail</button>
-      <button class="tab-btn" data-tab="sdk">1-Line SDK</button>
+      <button class="tab-btn" data-tab="sdk">CLI Proxy &amp; SDK</button>
     </div></div>
   </header>
+
   <main class="wrap">
     <section class="hero">
-      <h1>1-Line Action Firewall for AI Agents &amp; MCP Tools</h1>
-      <p>Prevent MCP rug-pull attacks, credential exfiltration, destructive SQL/shell calls, and unauthorized agent payments in &lt;5ms with SHA-256 compliance proofs.</p>
+      <div class="eyebrow">25/25 Adversarial Benchmark • 0.16ms Avg Latency • ECDSA P-256 Signed</div>
+      <h1>Runtime Action Firewall for AI Agents &amp; MCP Servers</h1>
+      <p>Stop MCP rug-pull attacks, Base64/URL-encoded bypasses, credential leaks, and unauthorized agent payments before execution — with zero LLM API cost and tamper-proof cryptographic receipts.</p>
+      <div class="hero-actions">
+        <a class="btn-nav primary" href="#workspace" data-jump="sim">Run Live Attack Simulator</a>
+        <a class="btn-nav" href="#workspace" data-jump="sdk">Wrap MCP Server via CLI</a>
+      </div>
     </section>
+
     <div class="flow">
-      <span class="flow-step">AI Agent / LLM</span><span class="arrow">→</span>
-      <span class="flow-step hi">ActionGate (SHA-256 + Policy + HITL)</span><span class="arrow">→</span>
+      <span class="flow-step">AI Agent / Claude / Cursor</span><span class="arrow">→</span>
+      <span class="flow-step hi">ActionGate Proxy (De-obfuscate + SHA-256 + Policy + HITL)</span><span class="arrow">→</span>
       <span class="flow-step">MCP Tools / DB / Payments</span><span class="arrow">→</span>
-      <span class="flow-step">Signed Audit Receipt</span>
+      <span class="flow-step">ECDSA Signed Receipt</span>
     </div>
-    <section class="stats">
+
+    <section class="stats" id="workspace">
       <div class="stat"><div class="val" id="stat-total">0</div><div class="lbl">Calls Audited</div></div>
       <div class="stat"><div class="val" id="stat-blocked">0</div><div class="lbl">Attacks Blocked</div></div>
       <div class="stat"><div class="val" id="stat-hitl">0</div><div class="lbl">Human Gates</div></div>
-      <div class="stat"><div class="val" id="stat-latency">&lt;2ms</div><div class="lbl">Last Latency</div></div>
+      <div class="stat"><div class="val" id="stat-latency">&lt;1ms</div><div class="lbl">Last Latency</div></div>
     </section>
+
     <section class="tab-panel active" id="tab-sim">
       <div class="grid">
         <div class="card">
           <h2>Live Attack Simulator</h2>
-          <p class="sub">Test 7 real-world agent threats or edit JSON live.</p>
+          <p class="sub">Test 7 real-world attacks including Base64 &amp; URL-encoded bypasses, or edit JSON live.</p>
           <div class="scenarios" id="scenario-btns">
             <button class="chip" data-k="safe">Safe Call</button>
             <button class="chip active" data-k="rugpull">MCP Rug-Pull</button>
-            <button class="chip" data-k="secret">.env Leak</button>
-            <button class="chip" data-k="sqli">DROP TABLE</button>
+            <button class="chip" data-k="b64sqli">Base64 SQLi</button>
+            <button class="chip" data-k="secret">%2e%2e .env Leak</button>
             <button class="chip" data-k="shell">Shell RCE</button>
             <button class="chip" data-k="pii">PII / PAN Leak</button>
             <button class="chip" data-k="payment">₹25K Payment</button>
@@ -58,13 +86,18 @@
           <button class="primary" id="run-btn">Run Firewall Check</button>
         </div>
         <div class="card">
-          <h2>Decision &amp; Compliance Proof</h2>
-          <p class="sub">Real-time verdict mapped to OWASP LLM/Agentic Top 10.</p>
+          <h2>Decision &amp; ECDSA Compliance Proof</h2>
+          <p class="sub">Real-time verdict mapped to OWASP LLM/Agentic Top 10 with cryptographic signature.</p>
           <div id="result-area"></div>
-          <div class="row-actions"><button class="btn-sm" id="copy-btn">Copy Receipt JSON</button></div>
+          <div class="row-actions">
+            <button class="btn-sm" id="verify-sig-btn">Verify ECDSA Signature</button>
+            <button class="btn-sm" id="copy-btn">Copy Receipt JSON</button>
+            <span class="sig-status" id="sig-status"></span>
+          </div>
         </div>
       </div>
     </section>
+
     <section class="tab-panel" id="tab-mcp">
       <div class="grid">
         <div class="card">
@@ -75,17 +108,19 @@
         </div>
         <div class="card">
           <h2>Audit Report &amp; SHA-256 Lockfile</h2>
-          <p class="sub">Pin these hashes in CI/CD to stop silent tool tampering.</p>
+          <p class="sub">Pin these hashes in CI/CD to stop silent third-party tool tampering.</p>
           <div id="mcp-result"><p class="sub">Click "Audit Config &amp; Generate Lockfile" to scan.</p></div>
           <div class="row-actions"><button class="btn-sm" id="dl-lock-btn">Download actiongate.lock.json</button></div>
         </div>
       </div>
     </section>
+
     <section class="tab-panel" id="tab-policy">
-      <div class="card" style="max-width:700px">
+      <div class="card" style="max-width:720px">
         <h2>No-Code Guardrail Policy Studio</h2>
-        <p class="sub">Changes apply immediately to the live simulator and export to JSON.</p>
+        <p class="sub">Configure Default-Deny allowlists and thresholds. Export to <code>actiongate.policy.json</code> for the CLI proxy.</p>
         <div class="field"><label>Max Autonomous Payment Limit (INR / USD)</label><input type="number" id="pol-limit" /></div>
+        <div class="toggle-row"><span><strong>Default-Deny Capability Mode</strong> (Block unlisted tools &amp; out-of-sandbox paths)</span><input type="checkbox" id="pol-deny" /></div>
         <div class="toggle-row"><span>Anti-Rug-Pull SHA-256 Schema Pinning</span><input type="checkbox" id="pol-rug" /></div>
         <div class="toggle-row"><span>Secret, Token &amp; PII Exfiltration Guardrail</span><input type="checkbox" id="pol-sec" /></div>
         <div class="toggle-row"><span>Destructive SQL, Shell &amp; Prompt Injection Guardrail</span><input type="checkbox" id="pol-dst" /></div>
@@ -99,10 +134,11 @@
         <p id="pol-msg" style="margin-top:10px;font-size:.82rem;color:var(--green);font-weight:600"></p>
       </div>
     </section>
+
     <section class="tab-panel" id="tab-logs">
       <div class="card">
         <h2>Persistent Compliance Audit Trail</h2>
-        <p class="sub">Saved in your browser. Filter and export as CSV for SOC2 / enterprise audits.</p>
+        <p class="sub">Stored locally in your browser. Filter and export as CSV for SOC2 / enterprise audits.</p>
         <div class="scenarios" id="log-filters">
           <button class="chip active" data-f="ALL">All</button>
           <button class="chip" data-f="BLOCK">Blocked</button>
@@ -116,26 +152,77 @@
         <div id="full-log-list"></div>
       </div>
     </section>
+
     <section class="tab-panel" id="tab-sdk">
-      <div class="card">
-        <h2>1-Line Drop-In SDK (JavaScript / Node / Edge)</h2>
-        <p class="sub">Import <code>firewall.js</code> directly — zero external dependencies.</p>
-        <pre class="code">import { evaluateToolCall } from './firewall.js';
+      <div class="grid">
+        <div class="card">
+          <h2>Wrap Any Live MCP Server (Zero-Dependency CLI)</h2>
+          <p class="sub">Intercepts JSON-RPC 2.0 <code>tools/call</code> requests in real time for Claude Desktop, Cursor, or custom agents.</p>
+          <pre class="code">node cli/actiongate-proxy.mjs -- npx @modelcontextprotocol/server-filesystem /workspace
 
-const gate = await evaluateToolCall({
-  agent_id: 'prod-billing-agent',
-  tool_name: 'transfer_funds',
-  arguments: { amount: 25000 },
-  tool_schema,
-  pinned_hash: LOCKFILE.pins['transfer_funds']
-});
+# Run reproducible 25-case adversarial benchmark
+node benchmark/run_benchmark.mjs</pre>
+        </div>
+        <div class="card">
+          <h2>1-Line Drop-In JS / Edge SDK</h2>
+          <p class="sub">Import <code>firewall.js</code> directly with zero external npm dependencies.</p>
+          <pre class="code">import { evaluateToolCall } from './firewall.js';
+const gate = await evaluateToolCall({ agent_id: 'billing-bot', tool_name, arguments: args, tool_schema, pinned_hash });
+if (gate.decision !== 'ALLOW') throw new Error('Blocked: ' + gate.receipt.receipt_id);</pre>
+        </div>
+      </div>
+    </section>
 
-if (gate.decision !== 'ALLOW') {
-  throw new Error(`Blocked by ActionGate (${gate.receipt.receipt_id})`);
-}</pre>
+    <section class="pillars-section" id="architecture">
+      <h2>Built for Production Agent Infrastructure</h2>
+      <p class="sub">Why engineering teams run ActionGate alongside edge prompt filters.</p>
+      <div class="pillars">
+        <div class="pillar"><h3>Anti-Rug-Pull Schema Pinning</h3><p>SHA-256 lockfiles detect silent third-party MCP tool tampering and supply-chain drift before execution.</p></div>
+        <div class="pillar"><h3>Zero-LLM, Sub-Millisecond Speed</h3><p>Recursive Base64, URL, and zero-width de-obfuscation + Default-Deny sandboxing runs in 0.16ms with $0.00 LLM cost.</p></div>
+        <div class="pillar"><h3>ECDSA P-256 Audit Receipts</h3><p>Every blocked, allowed, or human-approved action produces a signed compliance receipt verifiable offline.</p></div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand"><div class="dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></div><span>ActionGate</span></div>
+        <p>Open-source, zero-LLM runtime action firewall and MCP security proxy for autonomous AI agents.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#workspace" data-jump="sim">Live Attack Simulator</a></li>
+          <li><a href="#workspace" data-jump="mcp">MCP Config Auditor</a></li>
+          <li><a href="#workspace" data-jump="policy">Guardrail Policy Studio</a></li>
+          <li><a href="#workspace" data-jump="logs">Compliance Audit Trail</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Developers</h4>
+        <ul>
+          <li><a href="#workspace" data-jump="sdk">MCP Stdio Runtime Proxy</a></li>
+          <li><a href="#workspace" data-jump="sdk">25-Case Security Benchmark</a></li>
+          <li><a href="#workspace" data-jump="sdk">1-Line JavaScript SDK</a></li>
+          <li><a href="#architecture">Architecture Overview</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security</h4>
+        <ul>
+          <li><a href="#architecture">ECDSA P-256 Receipts</a></li>
+          <li><a href="#architecture">OWASP LLM Top 10 Mapping</a></li>
+          <li><a href="#architecture">Default-Deny Sandboxing</a></li>
+          <li><a href="#architecture">100% Client-Side Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ActionGate Security • Open-Source MIT License</span>
+      <span>Zero-LLM Edge Runtime • Built for Autonomous AI Agents</span>
+    </div>
+  </footer>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
